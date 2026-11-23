@@ -7,6 +7,10 @@ Keep class and function names and parameters unchanged so the automated tests ca
 """
 
 
+import copy
+import math
+
+
 class Point:
     """Represents a point in 2D space."""
 
@@ -38,7 +42,7 @@ class Circle:
 #           distance_between_points(Point(1, 1), Point(1, 1)) returns 0.0
 def distance_between_points(p1, p2):
     # TODO: Return Euclidean distance between p1 and p2
-    pass
+    return math.hypot(p2.x - p1.x, p2.y - p1.y)
 
 
 # Challenge 2 (Rectangles): Rectangle Area
@@ -47,7 +51,7 @@ def distance_between_points(p1, p2):
 #           rectangle_area(Rectangle(Point(2, 3), 2.5, 4.0)) returns 10.0
 def rectangle_area(rect):
     # TODO: Return width * height of rect
-    pass
+    return rect.width * rect.height
 
 
 # Challenge 3 (Circles): Point in Circle
@@ -59,7 +63,7 @@ def rectangle_area(rect):
 #           point_in_circle(c, Point(6, 0)) returns False (outside)
 def point_in_circle(circle, point):
     # TODO: Return True if point is inside or on the boundary of circle
-    pass
+    return distance_between_points(circle.center, point) <= circle.radius
 
 
 # Challenge 4 (Copying Objects): Move Rectangle Copy
@@ -70,4 +74,7 @@ def point_in_circle(circle, point):
 #          -> r2.corner is at (6, -1), r1.corner is still at (1, 2)
 def move_rectangle_copy(rect, dx, dy):
     # TODO: Return a moved copy of rect without mutating the original
-    pass
+    new_rect = copy.deepcopy(rect)
+    new_rect.corner.x += dx
+    new_rect.corner.y += dy
+    return new_rect
