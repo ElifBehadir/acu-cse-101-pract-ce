@@ -28,7 +28,7 @@ print("Total cost:", total_cost)
 minutes = 5
 seconds_per_minute = 60
 total_seconds = minutes * seconds_per_minute
-print("seconds:", total_seconds)
+print("Seconds:", total_seconds)
 
 # ------------------------------------------------------------------------------
 # Challenge 3: Simple Greeting
@@ -37,4 +37,4 @@ print("seconds:", total_seconds)
 # ------------------------------------------------------------------------------
 # TODO: Write your code for Challenge 3 below:
 user_name = "Ada"
-print(f"Hello, {user_name}")
+print(f"Hello, {user_name}!")
